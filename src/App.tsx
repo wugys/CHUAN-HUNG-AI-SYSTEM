@@ -251,6 +251,9 @@ export default function App() {
 
       if (response.text) {
         const result = JSON.parse(response.text);
+        const now = new Date();
+        const formattedDate = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}`;
+        
         setFormData(prev => ({
           ...prev,
           rawText: result.rawText || '',
@@ -264,6 +267,7 @@ export default function App() {
           jobTitle: result.jobTitle || '',
           mobilePhone: result.mobilePhone || '',
           email: result.email || '',
+          notes: prev.notes ? `${formattedDate}\n${prev.notes}` : formattedDate,
         }));
         setStatus('辨識完成');
       }
@@ -326,15 +330,10 @@ export default function App() {
         }
       }
 
-      const now = new Date();
-      const formattedDate = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}`;
-      const finalNotes = formData.notes ? `${formattedDate}\n${formData.notes}` : formattedDate;
-
       const newId = Date.now().toString();
       const newCard = {
         ...formData,
         id: newId,
-        notes: finalNotes
       };
 
       // 2. 執行儲存
@@ -358,7 +357,7 @@ export default function App() {
               "職稱": formData.jobTitle,
               "手機": formData.mobilePhone,
               "電子郵件": formData.email,
-              "心得與看法": finalNotes
+              "心得與看法": formData.notes
             }
           ]
         }),
